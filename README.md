@@ -8,4 +8,4 @@ We prove that for the continuous-time random walk on the symmetric group S_n in 
 
 Paper: [merging-cycles-transposition.pdf](merging-cycles-transposition.pdf)
 
-DOI: [10.5281/zenodo.25625366](https://doi.org/10.5281/zenodo.25625366)
+DOI: [10.5281/zenodo.25626096](https://doi.org/10.5281/zenodo.25626096)
