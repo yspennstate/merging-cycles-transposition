@@ -1,0 +1,525 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{array,longtable,enumitem}
+\usepackage[hidelinks,bookmarks=true]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Merging cycles in the random transposition walk},pdfauthor={Yitzchak Shmalo}}
+
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip14\p@\relax\normalfont\large\uppercasenonmath\@title\@title\end{center}}
+\def\subsection{\@startsection{subsection}{2}\z@{.5\linespacing\@plus.7\linespacing}{-.5em}{\normalfont\itshape}}
+\makeatother
+
+\newtheoremstyle{plainsc}{\medskipamount}{\medskipamount}{\itshape}{}{\scshape}{.}{.5em}{}
+\theoremstyle{plainsc}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\nt}[1]{\leavevmode\phantomsection\label{d:#1}}
+
+\title{Merging cycles in the random transposition walk}
+\author{Yitzchak Shmalo}
+\thanks{E-mail: yitzchak.shmalo@gmail.com.}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 25, 2026}
+\subjclass[2020]{60J27, 60C05, 20C30, 60K35}
+\keywords{Random transpositions, interchange process, separation distance, cycle structure, Schur--Weyl duality}
+\pdflinkmargin=0pt
+\pagestyle{plain}
+
+\makeatletter\newcommand{\partlabel}{\def\@currentlabel{\thesubsection}}\makeatother
+\begin{document}
+
+\begin{abstract}
+We prove that for the continuous-time random walk on the symmetric group $S_n$ in which every transposition is applied at rate one, at every time the probability of being at a permutation does not increase when two cycles of that permutation are merged.
+Consequently the $n$-cycles are the least likely permutations at all times, which answers a question of Teyssier, and the separation distance from the uniform distribution at time $u$ equals $1-(1-e^{-nu})^{n-1}$.
+The same monotonicity holds for the expectation of the trace weights $\prod_c\sum_i\alpha_i^{|c|}$.
+A second theorem describes the effect of merging two cycles of the starting permutation on the generating function of the length of the cycle of a uniform point.
+Both results give comparisons between the interchange process on the complete graph and the same process weighted by $m^{\#\text{cycles}}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The walk}
+\leavevmode\phantomsection\label{d:N}Let $n\ge 2$, let $S_n$ be the symmetric group on $\{1,\dots,n\}$, and let $N=n(n-1)/2$ be the number of its transpositions.
+\leavevmode\phantomsection\label{d:pi}Let $(\pi_u)_{u\ge 0}$ be the Markov chain on $S_n$ that starts at the identity and jumps from $\sigma$ to $\sigma\tau$ at rate one for every transposition $\tau$. This is the interchange process on the complete graph. \leavevmode\phantomsection\label{d:pu}We write
+\begin{equation*}
+p_u(\sigma)=\PP(\pi_u=\sigma),\qquad P_uf(\sigma)=\E f(\sigma\pi_u),
+\end{equation*}
+so that $p_u(\sigma)$ is the transition probability at time $u$ and $P_u$ is the semigroup.
+\leavevmode\phantomsection\label{d:merge}We say that $\sigma'$ \emph{is obtained from $\sigma$ by merging two cycles} if the cycle type of $\sigma'$ arises from that of $\sigma$ by replacing two lengths $a,b$ by the single length $a+b$. An example is $\sigma'=\sigma\tau$ with $\tau$ a transposition that joins two cycles of $\sigma$. All the functions of $\sigma$ considered below depend only on the cycle type. \leavevmode\phantomsection\label{d:abs}Cycles of length one are counted, $|c|$ is the length of a cycle $c$, $c(x)$ is the cycle through the point $x$, and $\cyc(\sigma)$ is the number of cycles.
+
+\subsection{Trace weights and transition probabilities}
+\leavevmode\phantomsection\label{d:pk}Let the numbers $\alpha_i\ge0$, $i=1,2,\dots$, have a finite sum, let $\gamma\ge0$, and put
+\begin{equation*}
+p_1=\gamma+\sum_i\alpha_i,\qquad p_k=\sum_i\alpha_i^k\quad(k\ge2),\qquad w(\sigma)=\prod_{c}p_{|c|},
+\end{equation*}
+the product being over the cycles of $\sigma$. For $\gamma=0$ and $\alpha=(1,\dots,1)$ with $m$ ones this is $w(\sigma)=m^{\cyc(\sigma)}$. Up to normalisation these are the characters of the infinite symmetric group in Thoma's theorem \cite{Tho} that have no beta parameters.
+
+\begin{theorem}\label{thm:trace}
+If $\sigma'$ is obtained from $\sigma$ by merging two cycles, then $P_uw(\sigma')\le P_uw(\sigma)$ for every $u\ge0$. The inequality is strict if $\gamma=0$ and the number of positive $\alpha_i$ is finite and at least two.
+\end{theorem}
+
+With all $\alpha_i=0$ and $\gamma=1$ the weight $w$ is the indicator of the identity and $P_uw(\sigma)=p_u(\sigma^{-1})=p_u(\sigma)$, the last equality because the law of $\pi_u$ is invariant under conjugation. In this case we obtain the following; the case $n=4$ is drawn in Figure~\ref{fig:order}.
+
+\begin{corollary}\label{cor:kernel}
+Let $u\ge0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\sigma'$ is obtained from $\sigma$ by merging two cycles, then $p_u(\sigma')\le p_u(\sigma)$, with equality for at most finitely many values of $e^{-u}$. \leavevmode\partlabel\phantomsection\label{d:absorder}Thus $p_u$ is nonincreasing along the absolute order on $S_n$, the order generated by $\sigma<\sigma\tau$ for a transposition $\tau$ that joins two cycles of $\sigma$.
+\item \leavevmode\partlabel\phantomsection\label{d:zeta}For every $\sigma\in S_n$ and every $n$-cycle $\zeta$,
+\begin{equation}\label{eq:ncycle}
+p_u(\sigma)\ge p_u(\zeta)=\frac{(1-e^{-nu})^{n-1}}{n!}.
+\end{equation}
+\item \leavevmode\partlabel\phantomsection\label{d:sep}The separation distance $\operatorname{sep}(u)=\max_\sigma\bigl(1-n!\,p_u(\sigma)\bigr)$ is
+\begin{equation}\label{eq:sep}
+\operatorname{sep}(u)=1-(1-e^{-nu})^{n-1}.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+Part (b) answers Question~5.2 of Teyssier \cite{Tey}, which asks whether, for random transpositions in continuous time started at the identity, the smallest transition probability is attained at the $n$-cycles for every time $t\ge0$. The question does not depend on the normalisation of time. \leavevmode\phantomsection\label{d:lazy}In the usual lazy normalisation, where one chooses two points uniformly and independently at rate one and exchanges them, the time $t$ corresponds to $u=2t/n^2$, and \eqref{eq:sep} reads
+\begin{equation*}
+\operatorname{sep}=1-(1-e^{-2t/n})^{n-1}.
+\end{equation*}
+At $t=\frac n2(\log n+x)$ the right side tends to $1-e^{-e^{-x}}$, which is the profile in \cite[Conjecture~5.3]{Tey}. Teyssier observed there that a positive answer to Question~5.2 implies it. The profile has been established by Francis and Nestoridi: Theorem~4 of \cite{FN} treats discrete time, and \cite[Section~4.6]{FN} states the continuous-time form. The content of \eqref{eq:ncycle} and \eqref{eq:sep} is that they are exact for every $n$ and every time. Separation cutoff at $\frac n2\log n$ was proved by White \cite{Whi} by means of a strong stationary time.
+
+The value of $p_u(\zeta)$ is classical; on a general graph, the probability that the interchange process is an $n$-cycle was computed by Alon and Kozma \cite[Theorem~1]{AK}. What we add is that no permutation is less likely. For the lazy walk in discrete time, the statement that the $n$-cycles are always least likely is a conjecture of Isaacs and Diaconis; Bernstein \cite{Ber} proved it after order $n^2$ steps and records the earlier range as open. Corollary~\ref{cor:kernel} is its continuous-time counterpart and does not imply it, because continuous time averages over the number of steps.
+
+The right side of \eqref{eq:sep} is the probability that the largest of $n-1$ independent exponential variables of rate $n$ exceeds $u$. It is therefore the law of an optimal strong stationary time for $\pi_u$; see \cite{AD,Fill} for the relation between such times and the separation distance.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,inner sep=4pt},>=stealth]
+\node (a) at (0,0) {$1,1,1,1$};
+\node (b) at (2.8,0) {$2,1,1$};
+\node (c) at (5.6,0.8) {$2,2$};
+\node (d) at (5.6,-0.8) {$3,1$};
+\node (e) at (8.4,0) {$4$};
+\draw[->] (a)--(b);
+\draw[->] (b)--(c);
+\draw[->] (b)--(d);
+\draw[->] (c)--(e);
+\draw[->] (d)--(e);
+\end{tikzpicture}
+\caption{The cycle types of $S_4$, with an arrow for each merge of two cycles. By Corollary~\ref{cor:kernel} the transition probability $p_u$ does not increase along any arrow, so the identity is the most likely permutation and the $4$-cycles are the least likely. No order between the types $2,2$ and $3,1$ follows.}\label{fig:order}
+\end{figure}
+
+\subsection{The length of a cycle}
+\leavevmode\phantomsection\label{d:fy}For $y\ge0$ let
+\begin{equation*}
+f_y(\sigma)=\sum_{x=1}^n y^{|c(x)|}.
+\end{equation*}
+
+\begin{theorem}\label{thm:length}
+Let $u\ge0$ and let $\sigma'$ be obtained from $\sigma$ by merging two cycles.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $0\le y\le1$, then $P_uf_y(\sigma')\le P_uf_y(\sigma)$.
+\item If $1\le y\le e^{9u/2}$, then $P_uf_y(\sigma')\ge P_uf_y(\sigma)$.
+\end{enumerate}
+For $u>0$ both inequalities are strict when $y\ne0,1$.
+\end{theorem}
+
+At $u=0$ part (a) is the elementary inequality $(a+b)y^{a+b}\le ay^a+by^b$. The two directions meet at $y=1$, and the derivative there, together with an integration in $y$, gives the following.
+
+\begin{corollary}\label{cor:moments}
+For every $u\ge0$, merging two cycles of $\sigma$ strictly decreases $\E\,\cyc(\sigma\pi_u)$ and strictly increases $\E\sum_{c}|c|^2$, the sum running over the cycles $c$ of $\sigma\pi_u$.
+\end{corollary}
+
+\subsection{The weighted interchange process}
+\leavevmode\phantomsection\label{d:Pm}For an integer $m\ge2$ let $\PP_{m,u}$ be the law of $\pi_u$ reweighted by $m^{\cyc}$, and write $\E_{m,u}$ for its expectation; $\E_{1,u}$ is expectation for the interchange process itself. The case $m=2$ is the weighting in T\'oth's representation of the spin-$\frac12$ quantum Heisenberg ferromagnet \cite{Toth}, and general $\theta^{\cyc}$ weights have been studied in \cite{Bjo}.
+
+\begin{corollary}\label{cor:weighted}
+Let $m\ge2$ be an integer and $u>0$. For every point $x$ and every $y\in(0,1)$,
+\begin{equation*}
+\E_{m,u}\,y^{|c(x)|}>\E_{1,u}\,y^{|c(x)|},
+\end{equation*}
+and for any two distinct points the probability that they lie on the same cycle is strictly smaller under $\PP_{m,u}$ than under $\PP_{1,u}$.
+\end{corollary}
+
+Exact expressions for several expectations on either side are known \cite{AK,BK,AKferro}.
+
+\subsection{Methods}
+Theorem~\ref{thm:trace} rests on a representation of $P_uw(\sigma)$ as the expectation of a product of traces of powers of a positive random matrix, one factor for each cycle of $\sigma$. The merge inequality then holds for each realisation of the matrix. The representation comes from Schur--Weyl duality and a Gaussian integral; representations of transposition walks by random matrices are classical, see for instance L\'evy \cite{Levy} for the unitary group. Theorem~\ref{thm:length} is not of this form. Its proof expands the difference in characters supported on a few rows, rewrites it as a Gaussian integral, and reduces positivity to the positivity of the partition function of a gas with soft-core interaction, which follows from an induction of Dobrushin type.
+
+Theorem~\ref{thm:trace} is proved in Section~\ref{sec:trace}, the character expansion for Theorem~\ref{thm:length} is in Section~\ref{sec:chars}, the positivity argument is in Section~\ref{sec:gas}, the corollaries are completed in Section~\ref{sec:cons}, and Section~\ref{sec:open} lists open problems. A table of notation is at the end, on page~\pageref{sec:notation}.
+
+\section{Trace weights}\label{sec:trace}
+
+Fix $u>0$ and an integer $m\ge1$. \leavevmode\phantomsection\label{d:Delta}Let $\Delta(r)=\prod_{i<k}(r_i-r_k)$ for $r\in\mathbb R^m$, and let $r=(r_1,\dots,r_m)$ be a random vector with density proportional to
+\begin{equation*}
+\Delta(r)\prod_{i<k}\sinh\frac{r_i-r_k}{2}\;e^{-|r|^2/(2u)},
+\end{equation*}
+which is nonnegative. \leavevmode\phantomsection\label{d:dim}For a partition $\lambda$ with at most $m$ parts let $s_\lambda$ be the Schur polynomial in $m$ variables, $\dim_m\lambda=s_\lambda(1,\dots,1)$, and $\ct(\lambda)$ the sum of the contents of its diagram.
+
+\begin{lemma}\label{lem:schur}
+$\E\,s_\lambda(e^{r_1},\dots,e^{r_m})=\dim_m(\lambda)\,e^{u(\ct(\lambda)+mn/2)}$ for every partition $\lambda$ of $n$ with at most $m$ parts.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{d:xi}Put $\delta_k=(m+1)/2-k$ and $\xi=\lambda+\delta$. By the Weyl character formula \cite[\S24]{FH},
+\begin{equation*}
+s_\lambda(e^{r})\prod_{i<k}2\sinh\frac{r_i-r_k}{2}=\det\bigl(e^{\xi_kr_i}\bigr).
+\end{equation*}
+Hence $\E\,s_\lambda(e^r)$ is a constant independent of $\lambda$ times $\int\Delta(r)\det(e^{\xi_kr_i})e^{-|r|^2/(2u)}\,dr$. Expand the determinant. The term of a permutation $\varepsilon$, with $\xi_\varepsilon$ the permuted vector, is
+\begin{equation*}
+\operatorname{sgn}(\varepsilon)\int\Delta(r)\,e^{\xi_\varepsilon\cdot r-|r|^2/(2u)}\,dr=\operatorname{sgn}(\varepsilon)\,(2\pi u)^{m/2}e^{u|\xi|^2/2}\,\E\,\Delta(u\xi_\varepsilon+Y),
+\end{equation*}
+where $Y$ is a centred Gaussian vector with covariance $u$ times the identity. The polynomial $\Delta$ is harmonic, so $\E\,\Delta(u\xi_\varepsilon+Y)=\Delta(u\xi_\varepsilon)$, and $\Delta(u\xi_\varepsilon)=\operatorname{sgn}(\varepsilon)u^{m(m-1)/2}\Delta(\xi)$. Therefore $\E\,s_\lambda(e^r)$ is $\Delta(\xi)e^{u|\xi|^2/2}$ times a factor independent of $\lambda$. Comparing with the empty partition, for which the left side is $1$,
+\begin{equation*}
+\E\,s_\lambda(e^r)=\frac{\Delta(\xi)}{\Delta(\delta)}\,e^{u(|\xi|^2-|\delta|^2)/2}.
+\end{equation*}
+Finally $\Delta(\xi)/\Delta(\delta)=\dim_m\lambda$, and $|\xi|^2-|\delta|^2=\sum_k\lambda_k(\lambda_k-2k+1)+m\sum_k\lambda_k=2\ct(\lambda)+mn$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace}]
+For $u=0$ the claim is $p_{a+b}\le p_ap_b$, which is clear. Let $u>0$, and suppose first that $\gamma=0$ and that only $\alpha_1,\dots,\alpha_m$ may be nonzero. \leavevmode\phantomsection\label{d:A}Let $U$ be a Haar unitary matrix of size $m$ independent of $r$, let $A=U\operatorname{diag}(e^{r_1},\dots,e^{r_m})U^*$, and let $R$ be the representation of $S_n$ permuting the factors of $(\mathbb C^m)^{\otimes n}$. \leavevmode\phantomsection\label{d:J}Let $J$ be the sum of $R(\tau)$ over all transpositions $\tau$.
+
+The operator $\E A^{\otimes n}$ commutes with the action of the unitary group and with $R$. By Schur--Weyl duality \cite[Lecture~6]{FH}, on the isotypic component of $\lambda$ it is the scalar $\E\,s_\lambda(e^r)/\dim_m\lambda$, and on the same component $J$ is the scalar $\ct(\lambda)$. Lemma~\ref{lem:schur} therefore gives
+\begin{equation*}
+\E A^{\otimes n}=e^{umn/2}e^{uJ}.
+\end{equation*}
+On the other hand the generator of the walk gives
+\begin{equation*}
+\E R(\pi_u)=e^{u(J-N)}.
+\end{equation*}
+Let $D=\operatorname{diag}(\alpha_1,\dots,\alpha_m)$. Then $w(\sigma)=\tr\bigl(R(\sigma)D^{\otimes n}\bigr)$, and $D^{\otimes n}$ commutes with $R$. Consequently
+\begin{equation}\label{eq:rep}
+\begin{aligned}
+P_uw(\sigma)&=\tr\bigl(R(\sigma)\,\E R(\pi_u)\,D^{\otimes n}\bigr)\\
+&=e^{-u(N+mn/2)}\,\E\tr\bigl(R(\sigma)(AD)^{\otimes n}\bigr)\\
+&=e^{-u(N+mn/2)}\,\E\prod_{c}\tr\bigl(B^{|c|}\bigr),
+\end{aligned}
+\end{equation}
+\leavevmode\phantomsection\label{d:B}where $B=D^{1/2}AD^{1/2}$ and the product is over the cycles of $\sigma$. \leavevmode\phantomsection\label{d:lam}Let $\lambda_1,\dots,\lambda_m\ge0$ be the eigenvalues of $B$. Then
+\begin{equation*}
+\tr B^a\,\tr B^b-\tr B^{a+b}=\sum_{i\ne k}\lambda_i^a\lambda_k^b\ge0,
+\end{equation*}
+and all other factors in \eqref{eq:rep} are nonnegative. This proves the inequality. If at least two $\alpha_i$ are positive then $B$ has at least two positive eigenvalues, the displayed difference and all other factors are positive, and the inequality is strict.
+\leavevmode\phantomsection\label{d:Lm}
+For the general case, in which the trace $\tr$ runs over more colours, take as colours the numbers $\alpha_1,\dots,\alpha_{m'}$ together with $L$ further colours each equal to $\gamma/L$. The corresponding $p_k$ converge to those of the theorem as $L\to\infty$ and then $m'\to\infty$, and $P_uw(\sigma)$ is a polynomial in the $p_k$ with $k\le n$.
+\end{proof}
+
+\section{The character expansion for the length of a cycle}\label{sec:chars}
+
+\leavevmode\phantomsection\label{d:abc}Fix a merge: $\sigma$ has cycle lengths $a,b,c_1,\dots,c_\ell$ and $\sigma'$ has cycle lengths $a+b,c_1,\dots,c_\ell$, so that $c_i$, $i\le\ell$, are the cycles the merge leaves alone. Put $C=c_1+\dots+c_\ell$, so that $a+b+C=n$. \leavevmode\phantomsection\label{d:chi}Let $\chi_\lambda$ be the irreducible characters of $S_n$. \leavevmode\phantomsection\label{d:psi}For a function $\psi$ on $\{1,\dots,n\}$ put $f(\sigma)=\sum_x\psi(|c(x)|)$.
+
+\subsection{Characters}
+The Frobenius characteristic of the number of points on $k$-cycles is $p_kh_{n-k}$, in the usual notation for power sums and complete symmetric functions. By the Murnaghan--Nakayama rule \cite[Section~I.7]{Mac}, $s_\lambda$ occurs in $p_kh_{n-k}$ with the signed number of ways of obtaining $\lambda$ from the one-row shape $(n-k)$ by adding a border strip of length $k$. \leavevmode\phantomsection\label{d:hook}Such a strip exists only if $\lambda=(n)$ or $\lambda=(l_1,l_2,1^s)$ with $l_2\ge1$. In the second case there are two: one for $k=n-l_1$ with sign $(-1)^s$, and one for $k=n-l_2+1$ with sign $(-1)^{s+1}$. These two strips are drawn in Figure~\ref{fig:strips}. Hence
+\begin{equation}\label{eq:char}
+f=\Bigl(\sum_{k=1}^n\psi(k)\Bigr)\chi_{(n)}+\sum_{\lambda=(l_1,l_2,1^s),\,l_2\ge1}(-1)^s\bigl[\psi(n-l_1)-\psi(n-l_2+1)\bigr]\chi_\lambda.
+\end{equation}
+This is the decomposition of Alon and Kozma \cite[Theorem~3]{AK}, summed over $k$ with weights $k\,\psi(k)$. Moreover $P_u\chi_\lambda=e^{-u(N-\ct(\lambda))}\chi_\lambda$ \cite{DS}, and for $\lambda=(l_1,l_2,1^s)$ with $l_2\ge1$ one has $N-\ct(\lambda)=(n-l_1)(n-l_2+1)$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=5.2mm,y=5.2mm]
+\newcommand{\cell}[3]{\filldraw[fill=#3,draw=black] (#1,-#2) rectangle ++(1,-1);}
+\foreach \j in {0,...,5} {\cell{\j}{0}{white}}
+\foreach \j in {0,...,2} {\cell{\j}{1}{black!25}}
+\cell{0}{2}{black!25}
+\cell{0}{3}{black!25}
+\node at (3,-5) {$k=n-l_1$};
+\begin{scope}[xshift=55mm]
+\foreach \j in {0,1} {\cell{\j}{0}{white}}
+\foreach \j in {2,...,5} {\cell{\j}{0}{black!25}}
+\foreach \j in {0,...,2} {\cell{\j}{1}{black!25}}
+\cell{0}{2}{black!25}
+\cell{0}{3}{black!25}
+\node at (3,-5) {$k=n-l_2+1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two ways of reaching $\lambda=(6,3,1,1)$ from a single row by adding one border strip (shaded). Here $n=11$, $l_1=6$, $l_2=3$ and $s=2$. On the left the row has length $l_1$ and the strip has length $5$; on the right the row has length $l_2-1$ and the strip has length $9$.}\label{fig:strips}
+\end{figure}
+
+\subsection{A specialisation}
+\leavevmode\phantomsection\label{d:qk}Let $x_1,x_2,x_0$ be indeterminates and specialise the power sums to $q_k=x_1^k+x_2^k-x_0^k$. By the factorisation theorem for hook Schur functions \cite{BR}, $s_\lambda$ then vanishes unless $\lambda_3\le1$, and for $\lambda=(l_1,l_2,1^s)$ with $l_2\ge1$ it equals
+\begin{equation*}
+(x_1-x_0)(x_2-x_0)\,s_{(l_1-1,\,l_2-1)}(x_1,x_2)\,(-x_0)^s.
+\end{equation*}
+For a permutation $\sigma$ let $q_\sigma=\prod_cq_{|c|}$. \leavevmode\phantomsection\label{d:psym}The Frobenius formula for the power sums $p_k$ of these variables, with $h_n$ their complete symmetric function, $p_\sigma=\sum_\lambda\chi_\lambda(\sigma)s_\lambda$ becomes
+\begin{equation*}
+q_\sigma=\bar h_n+(x_1-x_0)(x_2-x_0)\,\Phi_\sigma,\qquad\Phi_\sigma=\sum_{(l_1,l_2,1^s),\,l_2\ge1}\chi_{(l_1,l_2,1^s)}(\sigma)\,s_{(l_1-1,l_2-1)}(x_1,x_2)\,(-x_0)^s,
+\end{equation*}
+\leavevmode\phantomsection\label{d:Phi}where $\bar h_n$ is the image of $h_n$ and does not depend on $\sigma$, unlike the reduced character sum $\Phi_\sigma$. \leavevmode\phantomsection\label{d:br}A direct expansion gives
+\begin{equation*}
+q_aq_b-q_{a+b}=(x_1^a-x_0^a)(x_2^b-x_0^b)+(x_1^b-x_0^b)(x_2^a-x_0^a).
+\end{equation*}
+With $[a](x)=(x^a-x_0^a)/(x-x_0)$ and
+\begin{equation*}
+H=[a](x_1)\,[b](x_2)+[b](x_1)\,[a](x_2),\qquad Q=\prod_{i=1}^{\ell}q_{c_i},
+\end{equation*}
+we obtain $\Phi_{\sigma'}-\Phi_\sigma=-HQ$.
+
+The coefficient of $s_{(l_1-1,l_2-1)}(x_1,x_2)\,x_0^s$ in a polynomial that is symmetric in $x_1,x_2$ is the coefficient of $x_1^{l_1}x_2^{l_2-1}x_0^s$ in that polynomial multiplied by $x_1-x_2$. \leavevmode\phantomsection\label{d:e}Put $i=l_1$ and $j=l_2-1$, and let $e_{ij}$ be the coefficient of $x_1^ix_2^j$ (with the power of $x_0$ fixed by the degree) in $(x_1-x_2)HQ$. Since $e_{ij}=-e_{ji}$, formula \eqref{eq:char} and the identity for $\Phi_{\sigma'}-\Phi_\sigma$ give
+\begin{equation}\label{eq:diff}
+P_uf(\sigma')-P_uf(\sigma)=-\sum_{i,j\ge0}e_{ij}\,\psi(n-i)\,e^{-u(n-i)(n-j)}.
+\end{equation}
+
+\subsection{A Gaussian form}
+\leavevmode\phantomsection\label{d:eta}The polynomial $H$ has nonnegative coefficients,
+\begin{equation*}
+H=\sum_{k,l}\eta_{kl}\,x_1^kx_2^l\,x_0^{a+b-2-k-l},\qquad\eta_{kl}\ge0,\qquad\eta_{00}=2,
+\end{equation*}
+and only $k+l\le a+b-2$ occurs. Expanding $Q$ means placing each $i\in\{1,\dots,\ell\}$ in one of three sets $I_1$, $I_2$, $I_0$, according to whether $x_1^{c_i}$, $x_2^{c_i}$ or $-x_0^{c_i}$ is taken. \leavevmode\phantomsection\label{d:M}For each splitting into $I_1$, $I_2$, $I_0$ write $c_I=\sum_{i\in I}c_i$, $a_0=a+b-1-k$, $b_0=a+b-1-l$, $\mathsf M=a_0+b_0+C$, and
+\begin{equation*}
+\mu=a_0+c_{I_2}+c_{I_0},\qquad\nu=b_0+c_{I_1}+c_{I_0},\qquad\mu+\nu=\mathsf M+c_{I_0},\qquad d=\mu-\nu.
+\end{equation*}
+A monomial of $HQ$ indexed in this way contributes to the right side of \eqref{eq:diff} its coefficient $(-1)^{|I_0|}\eta_{kl}$ times
+\begin{equation*}
+e^{-u\mu\nu}\bigl[\psi(\mu+1)e^{-u\nu}-\psi(\mu)e^{-u\mu}\bigr].
+\end{equation*}
+Now let $u>0$, $y>0$, $\kappa=\log y$ and $\psi(k)=y^k$, so that $f=f_y$. With $\varsigma=\mu+\nu$ the last expression is
+\begin{equation*}
+e^{-u\varsigma^2/4+(\kappa-u)\varsigma/2}\,e^{ud^2/4}\bigl[e^{\kappa}e^{(u+\kappa)d/2}-e^{-(u-\kappa)d/2}\bigr].
+\end{equation*}
+The polynomial $HQ$ is symmetric in $x_1,x_2$, and this symmetry changes the sign of $d$ and preserves $\varsigma$. Hence the two exponentials in the bracket may be replaced by $\cosh((u+\kappa)d/2)$ and $\cosh((u-\kappa)d/2)$. \leavevmode\phantomsection\label{d:W}For a real shift $\rho$, let $W$ be a centred Gaussian variable of variance $u/2$. \leavevmode\phantomsection\label{d:Mp}Then
+\begin{equation*}
+e^{ud^2/4}\cosh(\rho d/2)=\E\cosh\bigl(d\,(W+\rho/2)\bigr).
+\end{equation*}
+Put $\mathsf M'=\mathsf M+1-\kappa/u$, so that
+\begin{equation*}
+-\frac{u\varsigma^2}{4}+\frac{(\kappa-u)\varsigma}{2}=-\frac u4(\mathsf M'+c_{I_0})^2+\frac{(u-\kappa)^2}{4u}.
+\end{equation*}
+For a fixed set $I_0$, the sum of $\cosh(dv)$ over the ways of dividing the remaining indices between $I_1$ and $I_2$ equals $\cosh((a_0-b_0)v)\prod_{i\notin I_0}2\cosh(c_iv)$. Therefore
+\begin{equation}\label{eq:gauss}
+P_uf_y(\sigma')-P_uf_y(\sigma)=e^{(u-\kappa)^2/(4u)}\sum_{k,l}\eta_{kl}\bigl[e^{\kappa}V(u+\kappa)-V(u-\kappa)\bigr],
+\end{equation}
+\leavevmode\phantomsection\label{d:KV}where $V(\rho)=\E K(W+\rho/2)$, $K(v)=\cosh((a_0-b_0)v)\,h(v)$ for the alternating sum $h$ over subsets $S$ with $c_S=\sum_{i\in S}c_i$, and
+\begin{equation}\label{eq:h}
+h(v)=\sum_{S\subset\{1,\dots,\ell\}}(-1)^{|S|}e^{-u(\mathsf M'+c_S)^2/4}\prod_{i\notin S}2\cosh(c_iv).
+\end{equation}
+The functions $h$, $K$, $V$ depend on $k$ and $l$ through $\mathsf M'$ and $a_0-b_0$.
+
+\section{Positivity}\label{sec:gas}
+
+This section shows that the function $h$ in \eqref{eq:gauss} is positive and increasing, and completes the proof of Theorem~\ref{thm:length}.
+\leavevmode\phantomsection\label{d:Z}
+For a finite set $\Lambda$, activities $z=(z_i)_{i\in\Lambda}$ with $z_i\ge0$, and numbers $g_{ij}=g_{ji}\in[0,1]$, let
+\begin{equation*}
+Z_\Lambda(z)=\sum_{S\subset\Lambda}\prod_{i\in S}(-z_i)\prod_{\{i,j\}\subset S}g_{ij}.
+\end{equation*}
+This is the partition function of a hard-core or soft-core gas at negative activity, and the next lemma is the Dobrushin induction for it; see \cite{SS} for general criteria of this kind.
+
+\begin{lemma}\label{lem:gas}
+Suppose that $z_i\prod_{j\ne i}(2-g_{ij})\le1/2$ for every $i\in\Lambda$. Then $Z_\Lambda(z)>0$. \leavevmode\phantomsection\label{d:theta}Moreover, if $t_i=\theta_iz_i$ with $\theta_i\in[0,1]$, then $Z_\Lambda(t)\le Z_\Lambda(z)\prod_{i\in\Lambda}(2-\theta_i)$.
+\end{lemma}
+
+\begin{proof}
+Induction on $|\Lambda|$; the empty set is trivial. \leavevmode\phantomsection\label{d:zg}Choose $j\in\Lambda$, write $\Lambda'=\Lambda\setminus\{j\}$, and let $(zg_j)_i=z_ig_{ij}$. Then
+\begin{equation*}
+Z_\Lambda(z)=Z_{\Lambda'}(z)-z_j\,Z_{\Lambda'}(zg_j).
+\end{equation*}
+The activities $zg_j$ are obtained from $z$ by lowering, so by induction
+\begin{equation*}
+0<Z_{\Lambda'}(zg_j)\le Z_{\Lambda'}(z)\prod_{i\in\Lambda'}(2-g_{ij}).
+\end{equation*}
+Hence $Z_\Lambda(z)\ge Z_{\Lambda'}(z)/2>0$. If $z_j$ alone is replaced by $\theta z_j$, where $0\le\theta\le1$, then $Z_\Lambda(z)$ becomes
+\begin{equation*}
+Z_\Lambda(z)+(1-\theta)z_jZ_{\Lambda'}(zg_j)\le Z_\Lambda(z)+\tfrac12(1-\theta)Z_{\Lambda'}(z)\le(2-\theta)Z_\Lambda(z).
+\end{equation*}
+Lowered activities still satisfy the hypothesis, so the activities may be lowered one at a time.
+\end{proof}
+
+\begin{lemma}\label{lem:h}
+Suppose that $2(\mathsf M'-C)+3c_i\ge0$ for all $i\le\ell$. Then the function $h$ in \eqref{eq:h} is positive, even, and nondecreasing in $|v|$.
+\end{lemma}
+
+\begin{proof}
+Put $\omega_i=2\cosh(c_iv)\ge2$. \leavevmode\phantomsection\label{d:omega}Expanding the square in \eqref{eq:h},
+\begin{equation*}
+h(v)=e^{-u\mathsf M'^2/4}\Bigl(\prod_i\omega_i\Bigr)Z_{\{1,\dots,\ell\}}(z),\qquad z_i=\frac{e^{-uc_i(2\mathsf M'+c_i)/4}}{\omega_i},\qquad g_{ij}=e^{-uc_ic_j/2}.
+\end{equation*}
+Since $g(2-g)\le1$, we have $2-g_{ij}\le1/g_{ij}$, and therefore
+\begin{equation*}
+z_i\prod_{j\ne i}(2-g_{ij})\le\frac12\exp\Bigl(-\frac{uc_i}{4}\bigl(2\mathsf M'+c_i-2(C-c_i)\bigr)\Bigr)\le\frac12.
+\end{equation*}
+Lemma~\ref{lem:gas} applies and $h>0$. As $|v|$ grows each $\omega_i$ increases and each $z_i$ decreases. The partition function is affine in each $z_j$, with slope $-Z_{\Lambda'}(zg_j)<0$, so it increases when activities are lowered. Hence $h$ increases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:length}]
+The cases $u=0$ and $y=0$ are elementary. Let $u>0$, $y>0$ and $\kappa=\log y\le9u/2$. From $k+l\le a+b-2$ we get $\mathsf M'-C\ge a+b+1-\kappa/u$. Since $a,b,c_i\ge1$, it follows that
+\begin{equation*}
+2(\mathsf M'-C)+3c_i\ge2\Bigl(3-\frac92\Bigr)+3=0,
+\end{equation*}
+and Lemma~\ref{lem:h} applies. (If $\ell=0$ there is nothing to check and no upper bound on $y$ is needed.) Thus $K$ is positive, even and nondecreasing in $|v|$. Such a function, averaged against a centred Gaussian density shifted by $\rho/2$, gives an even function of $\rho$ that is nondecreasing in $|\rho|$, because every level set $\{K\le s\}$ is a symmetric interval \cite{And}. So $V$ is positive, even and nondecreasing in $|\rho|$.
+
+If $\kappa<0$ then $|u+\kappa|\le u-\kappa$ and $e^{\kappa}<1$, so each bracket in \eqref{eq:gauss} is negative. If $0<\kappa\le9u/2$ then $u+\kappa\ge|u-\kappa|$ and $e^{\kappa}>1$, so each bracket is positive. Since $\eta_{00}=2$, the sum is not empty, and Theorem~\ref{thm:length} follows.
+\end{proof}
+
+\section{Consequences}\label{sec:cons}
+
+\subsection{Transition probabilities}
+\begin{proof}[Proof of Corollary~\ref{cor:kernel}]
+(a) The inequality is Theorem~\ref{thm:trace} with $\alpha=0$ and $\gamma=1$. Both sides are polynomials in $e^{-u}$, because the eigenvalues of the generator are integers. If $\sigma$ is a product of $k$ transpositions and not of fewer, then $\sigma'$ needs $k+1$, so $p_u(\sigma')=O(u^{k+1})$ while $p_u(\sigma)$ is of exact order $u^k$ as $u\to0$. Hence the two polynomials are different.
+
+(b) Every permutation can be brought to an $n$-cycle by successive merges, which gives the inequality. For the value, Fourier inversion \cite{DS} gives
+\begin{equation*}
+p_u(\zeta)=\frac1{n!}\sum_\lambda\chi_\lambda(1)\,\chi_\lambda(\zeta)\,e^{-u(N-\ct(\lambda))}.
+\end{equation*}
+Only the hooks $\lambda=(n-j,1^j)$, $0\le j\le n-1$, have $\chi_\lambda(\zeta)\ne0$; for them $\chi_\lambda(\zeta)=(-1)^j$, $\chi_\lambda(1)=\binom{n-1}{j}$ and $N-\ct(\lambda)=nj$. The sum is $(1-e^{-nu})^{n-1}/n!$. Part (c) is immediate from (b).
+\end{proof}
+
+\subsection{Moments}
+\begin{proof}[Proof of Corollary~\ref{cor:moments}]
+The number of cycles is $\sum_x1/|c(x)|=\int_0^1f_y\,dy/y$, and $f_y/y$ is bounded on $(0,1]$. For $u>0$ the integrand in the difference of the two expectations is negative by Theorem~\ref{thm:length}(a); for $u=0$ the statement is clear.
+\leavevmode\phantomsection\label{d:X}
+The sum of the squared cycle lengths is $X=\sum_x|c(x)|=\frac{d}{dy}f_y\big|_{y=1}$. Differentiate \eqref{eq:gauss} in $\kappa$ at $\kappa=0$. The brackets vanish there, $K$ is the same in both terms, and its dependence on $\kappa$ cancels. What remains is
+\begin{equation*}
+P_uX(\sigma')-P_uX(\sigma)=e^{u/4}\sum_{k,l}\eta_{kl}\bigl[V(u)+2V'(u)\bigr]_{\kappa=0},
+\end{equation*}
+which is positive because $V>0$ and $V'(u)\ge0$. At $u=0$ the difference is $2ab$.
+\end{proof}
+
+\subsection{The weighted process}
+\leavevmode\phantomsection\label{d:Dtau}For functions $F,G$ on $S_n$ and a transposition $\tau$ let $D_\tau F(\sigma)=F(\sigma\tau)-F(\sigma)$. Differentiating $P_s\bigl[P_{u-s}F\cdot P_{u-s}G\bigr]$ in $s$ and integrating over $(0,u)$ gives
+\begin{equation}\label{eq:cov}
+\operatorname{Cov}\bigl(F(\pi_u),G(\pi_u)\bigr)=\int_0^u\E\sum_{\tau}D_\tau(P_{u-s}F)(\pi_s)\;D_\tau(P_{u-s}G)(\pi_s)\,ds.
+\end{equation}
+Multiplication by a transposition either merges two cycles or splits one.
+
+\begin{proof}[Proof of Corollary~\ref{cor:weighted}]
+Take $F=m^{\cyc}$. By Theorem~\ref{thm:trace}, $P_{u-s}F$ strictly decreases under merges for every $s<u$. Take first $G=f_y$ with $0<y<1$. By Theorem~\ref{thm:length}(a), $P_{u-s}G$ also strictly decreases, so both factors in \eqref{eq:cov} have the same sign for every $\tau$ and the covariance is positive. Hence $\E_{m,u}f_y>\E_{1,u}f_y$. Both measures are invariant under relabelling the points, so $\E f_y=n\,\E\,y^{|c(x)|}$ under each of them, which is the first claim.
+
+For the second, take $G=X$. By Corollary~\ref{cor:moments} the two factors have opposite signs, so $\E_{m,u}X<\E_{1,u}X$. By the same invariance, the probability that two given distinct points lie on one cycle equals $(\E X-n)/(n(n-1))$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=\arabic*.]
+\item For the lazy transposition walk in discrete time, are the $n$-cycles least likely after every number of steps? This is the conjecture of Isaacs and Diaconis discussed in \cite{Ber}. The proof of Theorem~\ref{thm:trace} uses that $e^{uJ}$ is a positive multiple of the average of the tensor power of a positive matrix. After $k$ steps of the lazy walk the operator is $((n+2J)/n^2)^k$, for which we have no such representation.
+\item Can the bound $y\le e^{9u/2}$ in Theorem~\ref{thm:length}(b) be removed? The coefficient of the highest power $y^n$ has the required sign at all times, by the formula for the probability of an $n$-cycle from an arbitrary starting permutation \cite[Theorem~3.1]{GJV}. The proof stops at Lemma~\ref{lem:h}: for larger $y$ the inequality $2(\mathsf M'-C)+3c_i\ge0$ can fail, and the activities are then too large for the induction of Lemma~\ref{lem:gas}.
+\item Does the conclusion of Theorem~\ref{thm:trace} hold for the weight $\theta^{\cyc}$ when $\theta>1$ is not an integer? This weight has the form treated here only when $\theta$ is an integer, since $p_k=\theta$ for all $k\ge2$ forces every $\alpha_i$ to be $0$ or $1$. The representation \eqref{eq:rep} is therefore not available.
+\item On which graphs do these inequalities survive? The proofs use that the sum of the transpositions is central in the group algebra, which holds for the complete graph and fails in general, and the inequalities can fail too. On the path with edges $\{1,2\}$ and $\{2,3\}$, each at rate one, write $\pi_u$ for the corresponding walk on $S_3$ and $G=P_u[2^{\cyc}]$. A computation in the two-dimensional representation gives
+\begin{equation*}
+G\bigl((13)\bigr)-G\bigl((13)(12)\bigr)=e^{-u}\,(3e^{-2u}-1).
+\end{equation*}
+The permutation $(13)(12)$ is a $3$-cycle, obtained from $(13)$ by a merge along an edge, and the difference is negative for $u>\frac12\log3$.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Code and data availability}
+The script \texttt{exact\_check.py} checks Theorems~\ref{thm:trace} and~\ref{thm:length}, Corollary~\ref{cor:kernel} and the example on the path numerically on small symmetric groups, computing the transition probabilities from the chain itself by uniformisation. It is available at \url{https://github.com/yspennstate/merging-cycles-transposition}. The paper was prepared within the Math Brain program, described at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{\large Declaration of generative AI and AI-assisted technologies}
+The research reported here was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+Claude agents (Anthropic, model Claude Sonnet 5.6) proved the theorems and corollaries, read the proofs, compared Theorems~\ref{thm:trace} and~\ref{thm:length} and Corollary~\ref{cor:kernel} numerically with the walk on $S_n$ for $n\le6$ (the script is distributed with the source of this paper), searched the literature, and wrote the manuscript and its figures.
+
+The following is taken from earlier work and is cited where it is used: the decomposition of cycle counts into characters of Alon and Kozma~\cite{AK}, the factorisation of hook Schur functions of Berele and Regev~\cite{BR}. So are the Dobrushin induction for hard-core gases in the form discussed by Scott and Sokal~\cite{SS}, Anderson's inequality~\cite{And}, and the question of Teyssier~\cite{Tey}. No interactive theorem prover was used. The numbered theorems, lemmas and corollaries are proved in the text; the questions of Section~\ref{sec:open} are open. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\begin{thebibliography}{BrF}
+\bibitem[AD]{AD} D. Aldous and P. Diaconis, \emph{Strong uniform times and finite random walks}, Adv. in Appl. Math. \textbf{8} (1987), 69--97. \url{https://doi.org/10.1016/0196-8858(87)90006-6}.
+\bibitem[AK1]{AK} G. Alon and G. Kozma, \emph{The probability of long cycles in interchange processes}, Duke Math. J. \textbf{162} (2013), 1567--1585. \url{https://arxiv.org/abs/1009.3723}.
+\bibitem[AK2]{AKferro} G. Alon and G. Kozma, \emph{The mean-field quantum Heisenberg ferromagnet via representation theory}, 2018. \url{https://arxiv.org/abs/1811.10530}.
+\bibitem[And]{And} T. W. Anderson, \emph{The integral of a symmetric unimodal function over a symmetric convex set and some probability inequalities}, Proc. Amer. Math. Soc. \textbf{6} (1955), 170--176. \url{https://doi.org/10.1090/S0002-9939-1955-0069229-1}.
+\bibitem[Ber]{Ber} M. Bernstein, \emph{Likelihood orders for some random walks on the symmetric group}, 2013. \url{https://arxiv.org/abs/1306.5008}.
+\bibitem[BeKo]{BK} N. Berestycki and G. Kozma, \emph{Cycle structure of the interchange process and representation theory}, Bull. Soc. Math. France \textbf{143} (2015), 265--281. \url{https://arxiv.org/abs/1205.4753}.
+\bibitem[Bj]{Bjo} J. E. Bj\"ornberg, \emph{Large cycles in random permutations related to the Heisenberg model}, Electron. Commun. Probab. \textbf{20} (2015), no. 55, 1--11. \url{https://arxiv.org/abs/1505.06716}.
+\bibitem[BR]{BR} A. Berele and A. Regev, \emph{Hook Young diagrams with applications to combinatorics and to representations of Lie superalgebras}, Adv. in Math. \textbf{64} (1987), 118--175. \url{https://doi.org/10.1016/0001-8708(87)90007-7}.
+\bibitem[DS]{DS} P. Diaconis and M. Shahshahani, \emph{Generating a random permutation with random transpositions}, Z. Wahrsch. Verw. Gebiete \textbf{57} (1981), 159--179. \url{https://doi.org/10.1007/BF00535487}.
+\bibitem[FH]{FH} W. Fulton and J. Harris, \emph{Representation theory. A first course}, Graduate Texts in Mathematics \textbf{129}, Springer, 1991.
+\bibitem[Fi]{Fill} J. A. Fill, \emph{Time to stationarity for a continuous-time Markov chain}, Probab. Engrg. Inform. Sci. \textbf{5} (1991), 61--76. \url{https://doi.org/10.1017/S0269964800001893}.
+\bibitem[FN]{FN} P. E. Francis and E. Nestoridi, \emph{Limit profiles for separation distance}, 2026. \url{https://arxiv.org/abs/2605.19084}.
+\bibitem[GJV]{GJV} I. P. Goulden, D. M. Jackson and R. Vakil, \emph{Towards the geometry of double Hurwitz numbers}, Adv. Math. \textbf{198} (2005), 43--92. \url{https://arxiv.org/abs/math/0309440}.
+\bibitem[Le]{Levy} T. L\'evy, \emph{Schur--Weyl duality and the heat kernel measure on the unitary group}, Adv. Math. \textbf{218} (2008), 537--575. \url{https://arxiv.org/abs/math/0703690}.
+\bibitem[Ma]{Mac} I. G. Macdonald, \emph{Symmetric functions and Hall polynomials}, second edition, Oxford University Press, 1995.
+\bibitem[SS]{SS} A. D. Scott and A. D. Sokal, \emph{The repulsive lattice gas, the independent-set polynomial, and the Lov\'asz local lemma}, J. Stat. Phys. \textbf{118} (2005), 1151--1261. \url{https://arxiv.org/abs/cond-mat/0309352}.
+\bibitem[Te]{Tey} L. Teyssier, \emph{Every cutoff profile is possible}, 2025. \url{https://arxiv.org/abs/2509.23069}.
+\bibitem[Th]{Tho} E. Thoma, \emph{Die unzerlegbaren, positiv-definiten Klassenfunktionen der abz\"ahlbar unendlichen, symmetrischen Gruppe}, Math. Z. \textbf{85} (1964), 40--61. \url{https://doi.org/10.1007/BF01114877}.
+\bibitem[To]{Toth} B. T\'oth, \emph{Improved lower bound on the thermodynamic pressure of the spin $1/2$ Heisenberg ferromagnet}, Lett. Math. Phys. \textbf{28} (1993), 75--84. \url{https://doi.org/10.1007/BF00739568}.
+\bibitem[Wh]{Whi} G. White, \emph{A strong stationary time for random transpositions}, 2019. \url{https://arxiv.org/abs/1910.00770}.
+\bibitem[BrF]{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem[MB1]{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MB2]{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+% amsart prints the address at \end{document}; print it here so the table stays last
+\makeatletter\enddoc@text\let\enddoc@text\relax\makeatother
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\hline Symbol & Meaning & Section & Introduced \\ \hline
+\endhead
+\hline
+\endfoot
+$n$, $S_n$, $N$ & number of points, symmetric group, number of transpositions & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:N}, \hyperref[d:N]{\mbox{definition in \S\ref*{d:N}}} \\
+$\pi_u$, $u$ & interchange process on the complete graph at time $u$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:pi}, \hyperref[d:pi]{\mbox{definition in \S\ref*{d:pi}}} \\
+$\tau$ & a transposition & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:pi}, \hyperref[d:pi]{\mbox{definition in \S\ref*{d:pi}}} \\
+$p_u(\sigma)$, $P_u$ & transition probability to $\sigma$, semigroup of the walk & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:pu}, \hyperref[d:pu]{\mbox{display in \S\ref*{d:pu}}} \\
+merge, $\sigma'$ & $\sigma'$ has two cycles of $\sigma$ joined into one & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:merge}, \hyperref[d:merge]{\mbox{definition in \S\ref*{d:merge}}} \\
+$c$, $|c|$, $c(x)$, $\cyc$ & cycle, its length, cycle through $x$, number of cycles & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:abs}, \hyperref[d:abs]{\mbox{definition in \S\ref*{d:abs}}} \\
+$\alpha_i$, $\gamma$, $p_k$, $w(\sigma)$ & parameters and the trace weight they define ($\alpha_i$ in Sections 1--2) & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:pk}, \hyperref[d:pk]{\mbox{display in \S\ref*{d:pk}}} \\
+$\zeta$ & an $n$-cycle & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:zeta}, \hyperref[d:zeta]{\mbox{statement in \S\ref*{d:zeta}}} \\
+$\operatorname{sep}(u)$ & separation distance from uniform at time $u$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:sep}, \hyperref[d:sep]{\mbox{statement in \S\ref*{d:sep}}} \\
+absolute order & order on $S_n$ generated by $\sigma<\sigma\tau$ when $\tau$ joins two cycles of $\sigma$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:absorder}, \hyperref[d:absorder]{\mbox{statement in \S\ref*{d:absorder}}} \\
+$t$, $x$ (lazy walk) & time in the lazy normalisation, $u=2t/n^2$, and the offset in $t=\frac n2(\log n+x)$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:lazy}, \hyperref[d:lazy]{\mbox{display in \S\ref*{d:lazy}}} \\
+$y$, $f_y(\sigma)$ & weight base and $\sum_xy^{|c(x)|}$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:fy}, \hyperref[d:fy]{\mbox{display in \S\ref*{d:fy}}} \\
+$m$, $\PP_{m,u}$, $\E_{m,u}$ & number of colours, law of $\pi_u$ reweighted by $m^{\cyc}$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:Pm}, \hyperref[d:Pm]{\mbox{definition in \S\ref*{d:Pm}}} \\
+$\theta$ (in $\theta^{\cyc}$) & real base of the cycle weight, as in Open problem~3 & \S\ref{sec:intro}, p.~\pageref{sec:intro} & p.~\pageref{d:Pm}, \hyperref[d:Pm]{\mbox{definition in \S\ref*{d:Pm}}} \\
+$\Delta(r)$ & product of differences $\prod_{i<k}(r_i-r_k)$ & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:Delta}, \hyperref[d:Delta]{\mbox{definition in \S\ref*{d:Delta}}} \\
+$r=(r_1,\dots,r_m)$ & random logarithms of eigenvalues, with the stated density & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:Delta}, \hyperref[d:Delta]{\mbox{display in \S\ref*{d:Delta}}} \\
+$s_\lambda$, $\dim_m\lambda$ & Schur polynomial, its value at $(1,\dots,1)$ & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:dim}, \hyperref[d:dim]{\mbox{definition in \S\ref*{d:dim}}} \\
+$\ct(\lambda)$ & sum of the contents of the diagram of $\lambda$ & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:dim}, \hyperref[d:dim]{\mbox{definition in \S\ref*{d:dim}}} \\
+$\delta_k$, $\xi$, $\varepsilon$, $\xi_\varepsilon$, $Y$ & Weyl vector, $\lambda+\delta$, a permutation of the indices, the permuted vector, Gaussian vector (proof of Lemma~\ref*{lem:schur}) & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:xi}, \hyperref[d:xi]{\mbox{statement in \S\ref*{d:xi}}} \\
+$\tr$, $L$, $m'$ & trace; number of auxiliary colours; number of the $\alpha_i$ kept as colours & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:Lm}, \hyperref[d:Lm]{\mbox{statement in \S\ref*{d:Lm}}} \\
+$U$, $A$ & Haar unitary and the random positive matrix  & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:A}, \hyperref[d:A]{\mbox{statement in \S\ref*{d:A}}} \\
+$R$, $J$ & action of $S_n$ on tensors, sum of $R(\tau)$ over transpositions & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:J}, \hyperref[d:J]{\mbox{statement in \S\ref*{d:J}}} \\
+$D$, $B$ & $\operatorname{diag}(\alpha_i)$ and $D^{1/2}AD^{1/2}$ & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:B}, \hyperref[d:B]{\mbox{display in \S\ref*{d:B}}} \\
+$\lambda_1,\dots,\lambda_m$ & eigenvalues of $B$ (proof of Theorem~\ref*{thm:trace}) & \S\ref{sec:trace}, p.~\pageref{sec:trace} & p.~\pageref{d:lam}, \hyperref[d:lam]{\mbox{display in \S\ref*{d:lam}}} \\
+$a$, $b$, $c_i$, $\ell$, $C$ & lengths of the merged cycles, other lengths, their number and sum & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:abc}, \hyperref[d:abc]{\mbox{opening in \S\ref*{d:abc}}} \\
+$\chi_\lambda$ & irreducible character of $S_n$ & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:chi}, \hyperref[d:chi]{\mbox{opening in \S\ref*{d:chi}}} \\
+$\psi$, $f$ & weight of a point by cycle length and its sum over points & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:psi}, \hyperref[d:psi]{\mbox{opening in \S\ref*{d:psi}}} \\
+$(l_1,l_2,1^s)$ & partitions that occur in (\ref*{eq:char}) & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:hook}, \hyperref[d:hook]{\mbox{display in \S\ref*{d:hook}}} \\
+$x_1,x_2,x_0$, $q_k$, $q_\sigma$ & variables, specialised power sums and their product over cycles & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:qk}, \hyperref[d:qk]{\mbox{definition in \S\ref*{d:qk}}} \\
+$p_k$, $h_n$, $p_\sigma$ (Section~\ref*{sec:chars}) & power sum, complete symmetric function and $\prod_cp_{|c|}$ as symmetric functions; not the trace-weight $p_k$ & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:psym}, \hyperref[d:psym]{\mbox{formula in \S\ref*{d:psym}}} \\
+$\bar h_n$ & image of the complete symmetric function $h_n$ & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:Phi}, \hyperref[d:Phi]{\mbox{display in \S\ref*{d:Phi}}} \\
+$\Phi_\sigma$ & reduced character sum & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:Phi}, \hyperref[d:Phi]{\mbox{display in \S\ref*{d:Phi}}} \\
+$[a](x)$ & divided difference $(x^a-x_0^a)/(x-x_0)$ & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:br}, \hyperref[d:br]{\mbox{definition in \S\ref*{d:br}}} \\
+$H$, $Q$ & merged-cycle polynomial and product over the other cycles & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:br}, \hyperref[d:br]{\mbox{display in \S\ref*{d:br}}} \\
+$e_{ij}$ & coefficients of $(x_1-x_2)HQ$ & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:e}, \hyperref[d:e]{\mbox{display in \S\ref*{d:e}}} \\
+$\eta_{kl}$ & coefficients of $H$ & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:eta}, \hyperref[d:eta]{\mbox{display in \S\ref*{d:eta}}} \\
+$I_1,I_2,I_0$, $c_I$, $a_0$, $b_0$, $\mathsf M$ & splitting of the other cycles and the resulting sums & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:M}, \hyperref[d:M]{\mbox{display in \S\ref*{d:M}}} \\
+$\mu$, $\nu$, $d$, $\varsigma$ & exponents built from the splitting, their difference and sum & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:M}, \hyperref[d:M]{\mbox{display in \S\ref*{d:M}}} \\
+$\kappa$, $\mathsf M'$ & $\log y$ and $\mathsf M+1-\kappa/u$ & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:Mp}, \hyperref[d:Mp]{\mbox{definition in \S\ref*{d:Mp}}} \\
+$W$, $\rho$ & Gaussian of variance $u/2$, shift parameter & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:W}, \hyperref[d:W]{\mbox{definition in \S\ref*{d:W}}} \\
+$h(v)$, $K(v)$, $V(\rho)$ & alternating sum, even kernel, its Gaussian average & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:KV}, \hyperref[d:KV]{\mbox{display in \S\ref*{d:KV}}} \\
+$S$, $c_S$ (in (\ref*{eq:h})) & subset of $\{1,\dots,\ell\}$ and the sum of its $c_i$ & \S\ref{sec:chars}, p.~\pageref{sec:chars} & p.~\pageref{d:KV}, \hyperref[d:KV]{\mbox{display in \S\ref*{d:KV}}} \\
+$\Lambda$, $Z_\Lambda(z)$, $z_i$, $g_{ij}$ & index set, gas partition function, activities, interactions & \S\ref{sec:gas}, p.~\pageref{sec:gas} & p.~\pageref{d:Z}, \hyperref[d:Z]{\mbox{display in \S\ref*{d:Z}}} \\
+$\theta_i$, $t_i$ & factors in $[0,1]$ and the lowered activities $t_i=\theta_iz_i$ (Lemma~\ref*{lem:gas}) & \S\ref{sec:gas}, p.~\pageref{sec:gas} & p.~\pageref{d:theta}, \hyperref[d:theta]{\mbox{statement in \S\ref*{d:theta}}} \\
+$\Lambda'$, $(zg_j)_i$ & $\Lambda\setminus\{j\}$ and the activities $z_ig_{ij}$ (proof of Lemma~\ref*{lem:gas}) & \S\ref{sec:gas}, p.~\pageref{sec:gas} & p.~\pageref{d:zg}, \hyperref[d:zg]{\mbox{statement in \S\ref*{d:zg}}} \\
+$\omega_i$ & the factor $2\cosh(c_iv)$ & \S\ref{sec:gas}, p.~\pageref{sec:gas} & p.~\pageref{d:omega}, \hyperref[d:omega]{\mbox{statement in \S\ref*{d:omega}}} \\
+$X$ & sum of the squared cycle lengths & \S\ref{sec:cons}, p.~\pageref{sec:cons} & p.~\pageref{d:X}, \hyperref[d:X]{\mbox{statement in \S\ref*{d:X}}} \\
+$F$, $G$ & functions on $S_n$ (in Section~\ref*{sec:open}, $G=P_u[2^{\cyc}]$) & \S\ref{sec:cons}, p.~\pageref{sec:cons} & p.~\pageref{d:Dtau}, \hyperref[d:Dtau]{\mbox{display in \S\ref*{d:Dtau}}} \\
+$D_\tau$ & difference $F(\sigma\tau)-F(\sigma)$ & \S\ref{sec:cons}, p.~\pageref{sec:cons} & p.~\pageref{d:Dtau}, \hyperref[d:Dtau]{\mbox{display in \S\ref*{d:Dtau}}} \\
+$s$ (in (\ref*{eq:cov})) & time variable of integration, distinct from the exponent in $(l_1,l_2,1^s)$ and from the level in $\{K\le s\}$ (Section~\ref*{sec:gas}) & \S\ref{sec:cons}, p.~\pageref{sec:cons} & p.~\pageref{d:Dtau}, \hyperref[d:Dtau]{\mbox{display in \S\ref*{d:Dtau}}} \\
+\end{longtable}
+}
+
+\end{document}
