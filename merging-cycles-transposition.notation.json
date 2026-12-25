@@ -1,0 +1,458 @@
+{
+  "labels": {
+    "d:A": [
+      "2",
+      "4",
+      "section*.16"
+    ],
+    "d:B": [
+      "2",
+      "4",
+      "section*.18"
+    ],
+    "d:Delta": [
+      "2",
+      "3",
+      "section*.13"
+    ],
+    "d:Dtau": [
+      "5.3",
+      "8",
+      "section*.40"
+    ],
+    "d:J": [
+      "2",
+      "4",
+      "section*.17"
+    ],
+    "d:KV": [
+      "3.3",
+      "6",
+      "section*.34"
+    ],
+    "d:Lm": [
+      "2",
+      "4",
+      "section*.20"
+    ],
+    "d:M": [
+      "3.3",
+      "6",
+      "section*.31"
+    ],
+    "d:Mp": [
+      "3.3",
+      "6",
+      "section*.33"
+    ],
+    "d:N": [
+      "1.1",
+      "1",
+      "section*.1"
+    ],
+    "d:Phi": [
+      "3.2",
+      "5",
+      "section*.27"
+    ],
+    "d:Pm": [
+      "1.4",
+      "3",
+      "section*.12"
+    ],
+    "d:W": [
+      "3.3",
+      "6",
+      "section*.32"
+    ],
+    "d:X": [
+      "5.2",
+      "8",
+      "section*.39"
+    ],
+    "d:Z": [
+      "4",
+      "7",
+      "section*.35"
+    ],
+    "d:abc": [
+      "3",
+      "5",
+      "section*.21"
+    ],
+    "d:abs": [
+      "1.1",
+      "1",
+      "section*.5"
+    ],
+    "d:absorder": [
+      "1.2",
+      "2",
+      "section*.7"
+    ],
+    "d:br": [
+      "3.2",
+      "5",
+      "section*.28"
+    ],
+    "d:chi": [
+      "3",
+      "5",
+      "section*.22"
+    ],
+    "d:dim": [
+      "2",
+      "3",
+      "section*.14"
+    ],
+    "d:e": [
+      "3.2",
+      "6",
+      "section*.29"
+    ],
+    "d:eta": [
+      "3.3",
+      "6",
+      "section*.30"
+    ],
+    "d:fy": [
+      "1.3",
+      "2",
+      "section*.11"
+    ],
+    "d:hook": [
+      "3.1",
+      "5",
+      "section*.24"
+    ],
+    "d:lam": [
+      "2",
+      "4",
+      "section*.19"
+    ],
+    "d:lazy": [
+      "1.2",
+      "2",
+      "section*.10"
+    ],
+    "d:merge": [
+      "1.1",
+      "1",
+      "section*.4"
+    ],
+    "d:omega": [
+      "4",
+      "7",
+      "section*.38"
+    ],
+    "d:pi": [
+      "1.1",
+      "1",
+      "section*.2"
+    ],
+    "d:pk": [
+      "1.2",
+      "1",
+      "section*.6"
+    ],
+    "d:psi": [
+      "3",
+      "5",
+      "section*.23"
+    ],
+    "d:psym": [
+      "3.2",
+      "5",
+      "section*.26"
+    ],
+    "d:pu": [
+      "1.1",
+      "1",
+      "section*.3"
+    ],
+    "d:qk": [
+      "3.2",
+      "5",
+      "section*.25"
+    ],
+    "d:sep": [
+      "1.2",
+      "2",
+      "section*.9"
+    ],
+    "d:theta": [
+      "4.1",
+      "7",
+      "section*.36"
+    ],
+    "d:xi": [
+      "2",
+      "4",
+      "section*.15"
+    ],
+    "d:zeta": [
+      "1.2",
+      "2",
+      "section*.8"
+    ],
+    "d:zg": [
+      "4",
+      "7",
+      "section*.37"
+    ],
+    "sec:chars": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:cons": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:gas": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:trace": [
+      "2",
+      "3",
+      "section.2"
+    ]
+  },
+  "pdf": "a0db3b68ff1e1e4cd90efb351e86bb3257cc2c9d8e0ecc7edb879588b214160b",
+  "review": {
+    "items": {
+      "70:A^\\otimesn": {
+        "reason": "tensor power of the random positive matrix A",
+        "row": 21
+      },
+      "70:D^\\otimesn": {
+        "reason": "tensor power of the diagonal matrix of weights D",
+        "row": 23
+      },
+      "70:D^{1/2}": {
+        "reason": "square root of the diagonal matrix of weights",
+        "row": 23
+      },
+      "70:O": {
+        "reason": "standard order notation as u tends to zero",
+        "row": 0
+      },
+      "70:P_{u-s}": {
+        "reason": "semigroup of the walk run for time u minus s",
+        "row": 4
+      },
+      "70:V'": {
+        "reason": "derivative of the Gaussian average function V",
+        "row": 41
+      },
+      "70:Z_{\\Lambda'}": {
+        "reason": "partition function of the smaller index set",
+        "row": 45
+      },
+      "70:\\E": {
+        "reason": "standard expectation sign for the random walk",
+        "row": 0
+      },
+      "70:\\E_{1,u}": {
+        "reason": "the reweighted expectation at parameter m equal one",
+        "row": 13
+      },
+      "70:\\Phi_{\\sigma'}": {
+        "reason": "the reduced character sum taken at the merged permutation",
+        "row": 32
+      },
+      "70:\\alpha": {
+        "reason": "the weight sequence, here with every listed entry one",
+        "row": 7
+      },
+      "70:\\alpha_1": {
+        "reason": "first of the weights in the weight sequence",
+        "row": 7
+      },
+      "70:\\alpha_m": {
+        "reason": "last listed weight in the finite weight sequence",
+        "row": 7
+      },
+      "70:\\delta": {
+        "reason": "the staircase vector whose entries are delta k",
+        "row": 19
+      },
+      "70:\\eta_{00}": {
+        "reason": "constant coefficient of the positive polynomial expansion H",
+        "row": 36
+      },
+      "70:\\lambda_k": {
+        "reason": "single part of the partition used in the Schur polynomial",
+        "row": 17
+      },
+      "70:\\mathbbC^m": {
+        "reason": "standard notation for complex space of dimension m",
+        "row": 0
+      },
+      "70:\\mathbbR^m": {
+        "reason": "standard notation for real space of dimension m",
+        "row": 0
+      },
+      "70:\\operatorname{Cov}": {
+        "reason": "standard covariance of two functions of the walk",
+        "row": 0
+      },
+      "70:\\operatorname{diag}": {
+        "reason": "standard notation for a diagonal matrix with entries",
+        "row": 0
+      },
+      "70:\\operatorname{sgn}": {
+        "reason": "standard sign of a permutation in the determinant expansion",
+        "row": 0
+      },
+      "70:\\pi_s": {
+        "reason": "the interchange process taken at the earlier time s",
+        "row": 2
+      },
+      "70:c_1": {
+        "reason": "first length among the cycles left unchanged",
+        "row": 25
+      },
+      "70:c_\\ell": {
+        "reason": "last length among the cycles left unchanged",
+        "row": 25
+      },
+      "70:c_{I_0}": {
+        "reason": "sum of the cycle lengths in the third set",
+        "row": 37
+      },
+      "70:e^\\kappa": {
+        "reason": "exponential of kappa, the logarithm of y",
+        "row": 39
+      },
+      "70:e^r": {
+        "reason": "vector of exponentials of the coordinates of r",
+        "row": 16
+      },
+      "70:e^{-nu}": {
+        "reason": "exponential factor inside the separation distance bound",
+        "row": 9
+      },
+      "70:e^{-u(N+mn/2)}": {
+        "reason": "scalar exponential prefactor in the trace representation formula",
+        "row": 22
+      },
+      "70:e^{-u(N-\\ct(\\lambda))}": {
+        "reason": "decay factor of a character under the walk semigroup",
+        "row": 18
+      },
+      "70:e^{-u}": {
+        "reason": "exponential of the time variable used as polynomial variable",
+        "row": 2
+      },
+      "70:e^{-|r|^2/(2u)}": {
+        "reason": "Gaussian factor in the density of the vector r",
+        "row": 16
+      },
+      "70:e^{9u/2}": {
+        "reason": "upper end of the allowed range for y",
+        "row": 12
+      },
+      "70:e^{\\xi_kr_i}": {
+        "reason": "entry of the determinant built from xi and r",
+        "row": 19
+      },
+      "70:e^{r_1}": {
+        "reason": "exponential of the first coordinate of r",
+        "row": 16
+      },
+      "70:e^{r_m}": {
+        "reason": "exponential of the last coordinate of r",
+        "row": 16
+      },
+      "70:e^{uJ}": {
+        "reason": "exponential of time multiplied by the operator J",
+        "row": 22
+      },
+      "70:e^{ud^2/4}": {
+        "reason": "Gaussian factor written with the difference d",
+        "row": 38
+      },
+      "70:e^{u|\\xi|^2/2}": {
+        "reason": "Gaussian integration factor coming from the vector xi",
+        "row": 19
+      },
+      "70:g": {
+        "reason": "local real number in an elementary inequality",
+        "row": 0
+      },
+      "70:h_{n-k}": {
+        "reason": "complete symmetric function of degree n minus k",
+        "row": 30
+      },
+      "70:j": {
+        "reason": "second exponent index, one less than l two",
+        "row": 35
+      },
+      "70:k": {
+        "reason": "integer index whose range each statement gives",
+        "row": 0
+      },
+      "70:l": {
+        "reason": "summation index whose range the display states",
+        "row": 0
+      },
+      "70:m^\\cyc": {
+        "reason": "reweighting factor of the measure by cycle count",
+        "row": 13
+      },
+      "70:n^2": {
+        "reason": "square of the number of points in time scaling",
+        "row": 2
+      },
+      "70:r_i": {
+        "reason": "single coordinate of the random vector r",
+        "row": 16
+      },
+      "70:r_k": {
+        "reason": "single coordinate of the random vector r",
+        "row": 16
+      },
+      "70:s_{(l_1-1,l_2-1)}": {
+        "reason": "Schur polynomial indexed by the shortened two part partition",
+        "row": 17
+      },
+      "70:x_0^a": {
+        "reason": "power of the variable x zero with exponent a",
+        "row": 29
+      },
+      "70:x_0^b": {
+        "reason": "power of the variable x zero with exponent b",
+        "row": 29
+      },
+      "70:x_0^s": {
+        "reason": "power of the variable x zero with exponent s",
+        "row": 29
+      },
+      "70:x_1^k": {
+        "reason": "power of the first of the three variables",
+        "row": 29
+      },
+      "70:y^{|c(x)|}": {
+        "reason": "summand of the cycle length generating function",
+        "row": 12
+      },
+      "70:z_j": {
+        "reason": "activity of the removed index j",
+        "row": 43
+      }
+    },
+    "source": "7956332af09b523cdafd8ea8dd00c385bbec1ce468898dd2c0ed07b079981a3e",
+    "version": "1.0"
+  },
+  "source": "7956332af09b523cdafd8ea8dd00c385bbec1ce468898dd2c0ed07b079981a3e",
+  "version": "1.0"
+}
